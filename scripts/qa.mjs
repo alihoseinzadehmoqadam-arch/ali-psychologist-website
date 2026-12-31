@@ -12,7 +12,15 @@ pass('01 Visual hierarchy', (html.match(/<h1\b/gi) ?? []).length === 1 && /h1\s*
 pass('02 Grid system', /display\s*:\s*grid/i.test(css) && /grid-template-columns/i.test(css), 'Grid layouts and column definitions exist');
 pass('03 Spacing scale', ['--space-1','--space-2','--space-3','--space-4','--space-5','--space-6','--space-7','--space-8','--space-9'].every(t => css.includes(t)), 'Nine spacing tokens');
 pass('04 Type scale', ['--type-caption','--type-small','--type-body','--type-lead','--type-heading','--type-display'].every(t => css.includes(t)), 'Six responsive typography tokens');
-pass('05 Color contrast foundations', /--color-text\s*:\s*#[0-9a-f]{6}/i.test(css) && /--color-bg\s*:\s*#[0-9a-f]{6}/i.test(css) && /--color-muted\s*:\s*#[0-9a-f]{6}/i.test(css), 'Named foreground, background and muted color tokens exist; numeric contrast audit still required');
+const hex = name => css.match(new RegExp(name + '\\s*:\\s*(#[0-9a-f]{6})', 'i'))?.[1];
+const luminance = value => {
+  const channels = [1,3,5].map(i => parseInt(value.slice(i,i+2),16)/255).map(v => v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
+  return .2126*channels[0] + .7152*channels[1] + .0722*channels[2];
+};
+const contrast = (a,b) => { const [hi,lo]=[luminance(a),luminance(b)].sort((x,y)=>y-x); return (hi+.05)/(lo+.05); };
+const textColor=hex('--color-text'), mutedColor=hex('--color-muted'), bgColor=hex('--color-bg'), accentColor=hex('--color-accent'), accentInk=hex('--color-accent-ink');
+const contrastRatios = [textColor&&bgColor&&contrast(textColor,bgColor),mutedColor&&bgColor&&contrast(mutedColor,bgColor),accentInk&&accentColor&&contrast(accentInk,accentColor)];
+pass('05 Color contrast', contrastRatios.every(v=>v>=4.5), contrastRatios.map(v=>v?.toFixed(2)).join(':') + ' (minimum 4.5:1)');
 pass('06 Alignment', /align-items\s*:/i.test(css) && /justify-content\s*:/i.test(css), 'Flex/grid alignment rules exist');
 pass('07 Consistency', /--radius\s*:/i.test(css) && /--shadow-soft\s*:/i.test(css) && /--ease-standard\s*:/i.test(css), 'Shared radius, shadow and easing tokens exist');
 pass('08 Design tokens', /:root\s*\{[\s\S]*?--color-bg/i.test(css), 'Central token layer exists');
