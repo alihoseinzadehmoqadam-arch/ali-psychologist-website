@@ -27,8 +27,9 @@ try {
     results.push({viewport:viewport.name,status:response?.status(),horizontalOverflow:overflow,brokenImages,hiddenRevealElements:metrics.revealHidden,hiddenStaggerChildren:metrics.staggerHidden,threeD:metrics.threeD,hoverChanged,jsErrors:errors,metrics});
     await page.close();
   }
-} finally { await browser.close(); }
+} finally {}
 await fs.writeFile('artifacts/browser-report.json',JSON.stringify(results,null,2));
 for(const r of results) console.log(`[${r.status===200&&!r.horizontalOverflow&&!r.brokenImages.length&&!r.jsErrors.length&&!r.hiddenRevealElements&&!r.hiddenStaggerChildren?'PASS':'FAIL'}] ${r.viewport}: overflow=${r.horizontalOverflow}, brokenImages=${r.brokenImages.length}, hiddenReveal=${r.hiddenRevealElements}, hiddenStagger=${r.hiddenStaggerChildren}, 3D=${r.threeD.every(x=>x.all3D)}, hover=${r.hoverChanged}, jsErrors=${r.jsErrors.length}`);
 const reduced=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'}); await reduced.goto(base,{waitUntil:'networkidle'}); const reduced3D=await reduced.evaluate(()=>['.quick-card','.topic','.feature-card','.hero-actions a','.portrait-frame'].map(s=>({selector:s,all3D:[...document.querySelectorAll(s)].every(el=>{const t=getComputedStyle(el).transform;return t!=='none'&&t.startsWith('matrix3d(')})}))); await reduced.close(); await fs.writeFile('artifacts/reduced-motion-3d.json',JSON.stringify(reduced3D,null,2)); console.log('[ '+(reduced3D.every(x=>x.all3D)?'PASS':'FAIL')+' ] reduced-motion preserves static 3D depth');
 if(results.some(r=>r.status!==200||r.horizontalOverflow||r.brokenImages.length||r.jsErrors.length||r.hiddenRevealElements||r.hiddenStaggerChildren||r.threeD.some(x=>!x.count||!x.all3D)||!r.hoverChanged)||reduced3D.some(x=>!x.all3D)) process.exitCode=1;
+await browser.close();
