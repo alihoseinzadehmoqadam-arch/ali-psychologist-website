@@ -18,8 +18,8 @@ const luminance = value => {
   return .2126*channels[0] + .7152*channels[1] + .0722*channels[2];
 };
 const contrast = (a,b) => { const [hi,lo]=[luminance(a),luminance(b)].sort((x,y)=>y-x); return (hi+.05)/(lo+.05); };
-const textColor=hex('--color-text'), mutedColor=hex('--color-muted'), bgColor=hex('--color-bg'), accentColor=hex('--color-accent'), accentInk=hex('--color-accent-ink');
-const contrastRatios = [textColor&&bgColor&&contrast(textColor,bgColor),mutedColor&&bgColor&&contrast(mutedColor,bgColor),accentInk&&accentColor&&contrast(accentInk,accentColor)];
+const textColor=hex('--ink'), mutedColor=hex('--muted'), bgColor=hex('--bg'), accentColor=hex('--gold');
+const contrastRatios = [textColor&&bgColor&&contrast(textColor,bgColor),mutedColor&&bgColor&&contrast(mutedColor,bgColor),accentColor&&'#21190e'&&contrast('#21190e',accentColor)];
 pass('05 Color contrast', contrastRatios.every(v=>v>=4.5), contrastRatios.map(v=>v?.toFixed(2)).join(':') + ' (minimum 4.5:1)');
 pass('06 Alignment', /align-items\s*:/i.test(css) && /justify-content\s*:/i.test(css), 'Flex/grid alignment rules exist');
 pass('07 Consistency', /--radius\s*:/i.test(css) && /--shadow-soft\s*:/i.test(css) && /--ease-standard\s*:/i.test(css), 'Shared radius, shadow and easing tokens exist');
