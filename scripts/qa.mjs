@@ -37,10 +37,10 @@ const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]).filter(Boole
 const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
 pass('Navigation targets', anchors.every(a=>ids.has(a)), 'All in-page anchors resolve');
 const imageSrc = html.match(/<img[^>]+src="([^"]+)"/i)?.[1];
-note('Portrait asset', Boolean(imageSrc && fs.existsSync(path.resolve(imageSrc))), imageSrc ? \`Expected local image: \${imageSrc}\` : 'No portrait img element found');
+note('Portrait asset', Boolean(imageSrc && fs.existsSync(path.resolve(imageSrc))), imageSrc ? 'Expected local image: ' + imageSrc : 'No portrait img element found');
 
-for (const item of checks) console.log(\`[\${item.status}] \${item.name}: \${item.detail}\`);
+for (const item of checks) console.log('[' + item.status + '] ' + item.name + ': ' + item.detail);
 const failed = checks.filter(x=>x.status==='FAIL');
 const blocked = checks.filter(x=>x.status==='BLOCKED');
-console.log(\`\nSummary: \${checks.length-blocked.length-failed.length} passed, \${failed.length} failed, \${blocked.length} blocked.\`);
+console.log('\\nSummary: ' + (checks.length-blocked.length-failed.length) + ' passed, ' + failed.length + ' failed, ' + blocked.length + ' blocked.');
 if (failed.length) process.exitCode = 1;
