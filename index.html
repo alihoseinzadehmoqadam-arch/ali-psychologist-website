@@ -385,6 +385,67 @@ a:focus-visible,summary:focus-visible,[data-tilt]:focus-visible{outline:2px soli
  .feature-card.reveal.visible{transform:perspective(900px) rotateX(2deg) translateZ(8px)}
 }
 
+/* Visual QA correction: make card extrusion obvious at rest on touch and desktop */
+.quick-grid,.topic-strip,.feature-grid{perspective:1250px;transform-style:preserve-3d}
+.quick-card,.topic,.feature-card{
+ position:relative;
+ transform-style:preserve-3d;
+ backface-visibility:hidden;
+ border-color:rgba(231,189,112,.42);
+}
+.quick-card{
+ transform:perspective(760px) rotateX(7deg) rotateY(-2.8deg) translate3d(0,-1px,24px);
+ background:linear-gradient(145deg,#26334d 0%,#18243a 48%,#0d1729 100%);
+ box-shadow:0 5px 0 #080e1b,0 10px 0 #101a2c,0 22px 34px rgba(0,0,0,.58),inset 0 2px 0 rgba(255,255,255,.24),inset 0 -2px 0 rgba(0,0,0,.55);
+}
+.quick-card:nth-child(even){transform:perspective(760px) rotateX(7deg) rotateY(2.8deg) translate3d(0,-1px,30px)}
+.quick-card:before{
+ inset:0;border:1px solid rgba(255,255,255,.16);border-radius:inherit;
+ background:linear-gradient(145deg,rgba(255,255,255,.10),transparent 38%,rgba(0,0,0,.14));
+ transform:translate3d(0,8px,-10px);box-shadow:0 12px 18px rgba(0,0,0,.35);
+}
+.quick-card:after{opacity:.75;background:linear-gradient(115deg,transparent 8%,rgba(255,255,255,.18) 35%,transparent 64%);transform:translateZ(2px)}
+.quick-card b,.quick-card strong,.quick-card small{transform:translateZ(25px)}
+.topic{
+ transform:perspective(760px) rotateX(6deg) translate3d(0,-1px,18px);
+ background:linear-gradient(145deg,#26334d 0%,#18243a 50%,#0d1729 100%);
+ border-color:rgba(184,169,216,.35);
+ box-shadow:0 5px 0 #080e1b,0 10px 0 #111b2e,0 22px 34px rgba(0,0,0,.54),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.5);
+}
+.topic:before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #ffffff20;transform:translate3d(0,7px,-9px);box-shadow:0 10px 18px #0006;pointer-events:none}
+.topic i,.topic h3,.topic p{position:relative;z-index:1;transform:translateZ(22px);text-shadow:0 2px 8px #0008}
+.feature-card{
+ transform:perspective(900px) rotateX(4deg) translate3d(0,-1px,18px);
+ background:linear-gradient(145deg,#202c45,#121d31 68%,#0b1425);
+ box-shadow:0 6px 0 #080e1b,0 12px 0 #111b2e,0 26px 42px rgba(0,0,0,.58),inset 0 2px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.5);
+}
+.feature-card h3,.feature-card p,.feature-icon{position:relative;z-index:1;transform:translateZ(28px);text-shadow:0 2px 9px #0008}
+.hero-actions{perspective:900px}
+.hero-actions a{transform:perspective(650px) rotateX(5deg) translate3d(0,0,18px);box-shadow:0 6px 0 #090e19,0 13px 0 #111b2d,0 25px 35px #0008,inset 0 2px #ffffff55}
+@media(hover:hover) and (pointer:fine){
+ .quick-card:hover{transform:perspective(760px) rotateX(1deg) rotateY(-4deg) translate3d(0,-10px,42px)}
+ .quick-card:nth-child(even):hover{transform:perspective(760px) rotateX(1deg) rotateY(4deg) translate3d(0,-10px,42px)}
+ .topic:hover{transform:perspective(760px) rotateX(1deg) translate3d(0,-9px,34px)}
+ .feature-card:hover{transform:perspective(900px) rotateX(1deg) translate3d(0,-9px,36px)}
+ .hero-actions a:hover{transform:perspective(650px) rotateX(0deg) translate3d(0,-7px,30px)}
+}
+@media(max-width:760px){
+ .quick-grid,.topic-strip,.feature-grid{perspective:950px}
+ .quick-card{transform:perspective(680px) rotateX(7deg) rotateY(-2.5deg) translate3d(0,-1px,22px)}
+ .quick-card:nth-child(even){transform:perspective(680px) rotateX(7deg) rotateY(2.5deg) translate3d(0,-1px,26px)}
+ .topic{transform:perspective(680px) rotateX(6deg) translate3d(0,-1px,17px)}
+ .feature-card{transform:perspective(800px) rotateX(4deg) translate3d(0,-1px,16px)}
+ .hero-actions a{transform:perspective(600px) rotateX(5deg) translate3d(0,0,16px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .quick-card,.topic,.feature-card,.hero-actions a{transition:none!important;animation:none!important}
+ .quick-card{transform:perspective(680px) rotateX(7deg) rotateY(-2.5deg) translateZ(22px)!important}
+ .quick-card:nth-child(even){transform:perspective(680px) rotateX(7deg) rotateY(2.5deg) translateZ(26px)!important}
+ .topic{transform:perspective(680px) rotateX(6deg) translateZ(17px)!important}
+ .feature-card,.feature-card.reveal.visible{transform:perspective(800px) rotateX(4deg) translateZ(16px)!important}
+ .hero-actions a{transform:perspective(600px) rotateX(5deg) translateZ(16px)!important}
+}
+
 </style>
 </head>
 <body>
@@ -407,7 +468,7 @@ a:focus-visible,summary:focus-visible,[data-tilt]:focus-visible{outline:2px soli
   <p class="role">روان‌شناس <span aria-hidden="true">/</span> همراه مسیر شناخت و تغییر</p>
   <p class="intro">با نگاهی علمی و انسانی، اینجا فرصتی برای مکث، شناخت بهتر خود و پرداختن آگاهانه به تجربه‌های زندگی فراهم می‌شود؛ در فضایی محترمانه و به‌دور از قضاوت.</p>
   <div class="quick-grid stagger" aria-label="محورهای اصلی">
-   <article class="quick-card"><b>◎</b><strong>مشاوره روان‌شناختی</strong><small>شناخت و سلامت روان</small></article>
+   <article class="quick-card" data-tilt tabindex="0"><b>◎</b><strong>مشاوره روان‌شناختی</strong><small>شناخت و سلامت روان</small></article>
    <article class="quick-card"><b>✧</b><strong>رشد فردی</strong><small>آگاهی و توسعه فردی</small></article>
    <article class="quick-card"><b>⌁</b><strong>مهارت‌های زندگی</strong><small>انتخاب و حل مسئله</small></article>
    <article class="quick-card"><b>♡</b><strong>روابط انسانی</strong><small>ارتباط و مرزبندی</small></article>
@@ -432,7 +493,7 @@ a:focus-visible,summary:focus-visible,[data-tilt]:focus-visible{outline:2px soli
  <div class="wrap">
   <div class="section-rule">حوزه‌های گفت‌وگو</div>
   <div class="topic-strip stagger">
-   <article class="topic"><i>⌂</i><h3>شناخت خود</h3><p>خودآگاهی و ارزش‌ها</p></article>
+   <article class="topic" data-tilt tabindex="0"><i>⌂</i><h3>شناخت خود</h3><p>خودآگاهی و ارزش‌ها</p></article>
    <article class="topic"><i>♢</i><h3>مدیریت هیجان</h3><p>شناخت و تنظیم هیجان</p></article>
    <article class="topic"><i>♧</i><h3>روابط بین‌فردی</h3><p>ارتباط و مرزبندی</p></article>
    <article class="topic"><i>▤</i><h3>اضطراب و فشار روانی</h3><p>شناخت تنش و مقابله</p></article>
@@ -440,7 +501,7 @@ a:focus-visible,summary:focus-visible,[data-tilt]:focus-visible{outline:2px soli
    <article class="topic"><i>✧</i><h3>مهارت‌های زندگی</h3><p>تصمیم‌گیری و تاب‌آوری</p></article>
   </div>
   <div class="feature-grid">
-   <article class="feature-card reveal"><div><h3>مقالات و محتوای روان‌شناسی</h3><p>یادگیری و آشنایی بیشتر با مفاهیم روان‌شناختی</p></div><span class="feature-icon" aria-hidden="true">▤</span></article>
+   <article class="feature-card reveal" data-tilt tabindex="0"><div><h3>مقالات و محتوای روان‌شناسی</h3><p>یادگیری و آشنایی بیشتر با مفاهیم روان‌شناختی</p></div><span class="feature-icon" aria-hidden="true">▤</span></article>
    <article class="feature-card reveal"><div><h3>درباره من</h3><p>آشنایی با نگاه و رویکرد من به روان‌شناسی</p></div><span class="feature-icon" aria-hidden="true">◎</span></article>
   </div>
  </div>
@@ -480,25 +541,27 @@ if(!reduceMotion && 'IntersectionObserver' in window){
  }),{threshold:.12,rootMargin:'0px 0px -24px 0px'});
  document.querySelectorAll('.reveal,.stagger').forEach(el=>observer.observe(el));
 }else{document.querySelectorAll('.reveal,.stagger').forEach(el=>el.classList.add('visible','is-visible'));}
-const card=document.querySelector('[data-tilt]');
-if(card&&!reduceMotion){
- let frame=0;
- const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
- const resetTilt=()=>{if(frame)cancelAnimationFrame(frame);card.style.transform='';};
- if(finePointer){
+const tiltItems=[...document.querySelectorAll('[data-tilt]')];
+const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(!reduceMotion&&finePointer){
+ tiltItems.forEach((card,index)=>{
+  let frame=0;
+  const resetTilt=()=>{if(frame)cancelAnimationFrame(frame);card.style.removeProperty('transform');};
   card.addEventListener('pointermove',event=>{
    if(frame)cancelAnimationFrame(frame);
    frame=requestAnimationFrame(()=>{
     const rect=card.getBoundingClientRect();
     const px=(event.clientX-rect.left)/rect.width-.5;
     const py=(event.clientY-rect.top)/rect.height-.5;
-    card.style.transform='perspective(1600px) rotateY('+(-10+px*15)+'deg) rotateX('+(5-py*12)+'deg) translate3d(0,-3px,64px)';
+    const depth=card.classList.contains('portrait-frame')?58:26;
+    const baseY=card.classList.contains('quick-card')?(index%2?2.2:-2.2):0;
+    card.style.transform='perspective(1050px) rotateY('+(baseY+px*9)+'deg) rotateX('+(5-py*10)+'deg) translate3d(0,-5px,'+(depth+Math.abs(px)*8)+'px)';
    });
   },{passive:true});
   card.addEventListener('pointerleave',resetTilt,{passive:true});
   card.addEventListener('pointercancel',resetTilt,{passive:true});
- }
- card.addEventListener('blur',resetTilt,true);
+  card.addEventListener('blur',resetTilt,true);
+ });
 }
 </script>
 </body>
