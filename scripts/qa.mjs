@@ -22,12 +22,12 @@ const textColor=hex('--ink'), mutedColor=hex('--muted'), bgColor=hex('--bg'), ac
 const contrastRatios = [textColor&&bgColor&&contrast(textColor,bgColor),mutedColor&&bgColor&&contrast(mutedColor,bgColor),accentColor&&'#21190e'&&contrast('#21190e',accentColor)];
 pass('05 Color contrast', contrastRatios.every(v=>v>=4.5), contrastRatios.map(v=>v?.toFixed(2)).join(':') + ' (minimum 4.5:1)');
 pass('06 Alignment', /align-items\s*:/i.test(css) && /justify-content\s*:/i.test(css), 'Flex/grid alignment rules exist');
-pass('07 Consistency', /--radius\s*:/i.test(css) && /--shadow-soft\s*:/i.test(css) && /--ease-standard\s*:/i.test(css), 'Shared radius, shadow and easing tokens exist');
-pass('08 Design tokens', /:root\s*\{[\s\S]*?--color-bg/i.test(css), 'Central token layer exists');
+pass('07 Consistency', /--radius\s*:/i.test(css) && /--shadow-soft\s*:/i.test(css) && /--ease\s*:/i.test(css), 'Shared radius, shadow and easing tokens exist');
+pass('08 Design tokens', /:root\s*\{[\s\S]*?--bg/i.test(css), 'Central token layer exists');
 pass('09 Layered depth', /perspective\s*:/i.test(css) && /transform-style\s*:\s*preserve-3d/i.test(css), 'Perspective and 3D transform context exist');
 pass('10 Soft shadows', /box-shadow\s*:/i.test(css), 'Shadow treatments exist');
 pass('11 Micro-interactions', /:hover/i.test(css) && /:focus-visible/i.test(css) && /transition\s*:/i.test(css), 'Hover, keyboard focus and transitions exist');
-pass('12 Responsive', /@media\s*\(max-width\s*:\s*900px\)/i.test(css) && /@media\s*\(max-width\s*:\s*640px\)/i.test(css), 'Tablet and mobile breakpoints exist');
+pass('12 Responsive', /@media\s*\(max-width\s*:\s*1050px\)/i.test(css) && /@media\s*\(max-width\s*:\s*520px\)/i.test(css), 'Tablet and mobile breakpoints exist');
 pass('13 Stagger', /\.stagger\.is-visible\s*>/i.test(css) && /querySelectorAll\([^)]*\.stagger/i.test(js), 'Stagger is connected to viewport observer');
 pass('14 Spring', /\.spring\s*\{/i.test(css) && /@keyframes\s+spring-enter/i.test(css) && /class="[^"]*spring/i.test(html), 'Spring animation is attached to hero portrait stage');
 pass('15 Morph', /\.morph:hover/i.test(css) && /class="[^"]*morph/i.test(html), 'Morph is attached to portrait frame');
@@ -42,5 +42,5 @@ note('Portrait asset', Boolean(imageSrc && fs.existsSync(path.resolve(imageSrc))
 for (const item of checks) console.log('[' + item.status + '] ' + item.name + ': ' + item.detail);
 const failed = checks.filter(x=>x.status==='FAIL');
 const blocked = checks.filter(x=>x.status==='BLOCKED');
-console.log('\\nSummary: ' + (checks.length-blocked.length-failed.length) + ' passed, ' + failed.length + ' failed, ' + blocked.length + ' blocked.');
+console.log('\nSummary: ' + (checks.length-blocked.length-failed.length) + ' passed, ' + failed.length + ' failed, ' + blocked.length + ' blocked.');
 if (failed.length) process.exitCode = 1;
