@@ -31,7 +31,7 @@ pass('12 Responsive', /@media\s*\(max-width\s*:\s*1050px\)/i.test(css) && /@medi
 pass('13 Stagger', /\.stagger\.is-visible\s*>/i.test(css) && /querySelectorAll\([^)]*\.stagger/i.test(js), 'Stagger is connected to viewport observer');
 pass('14 Spring', /\.spring\s*\{/i.test(css) && /@keyframes\s+spring-enter/i.test(css) && /class="[^"]*spring/i.test(html), 'Spring animation is attached to hero portrait stage');
 pass('15 Morph', /\.morph:hover/i.test(css) && /class="[^"]*morph/i.test(html), 'Morph is attached to portrait frame');
-pass('16 3D Tilt', /data-tilt/i.test(html) && /pointermove/i.test(js) && /rotateY/i.test(js), 'Pointer-driven 3D tilt is wired');
+pass('16 3D Tilt', /data-tilt/i.test(html) && /pointermove/i.test(js) && /rotateY/i.test(js) && /transform:\s*perspective\(1400px\) rotateY\(-9deg\)/i.test(css) && /\.portrait-stage:before\{transform:translate3d\(-34px,10px,-90px\) rotateY\(-16deg\)/i.test(css) && /@media\(max-width:760px\)[\s\S]*?perspective:1000px/i.test(css), 'Always-visible 3D base pose, layered depth, mobile perspective and pointer tilt are all required');
 pass('Reduced motion', /prefers-reduced-motion/i.test(css) && /prefers-reduced-motion/i.test(js), 'Reduced-motion preferences are respected');
 const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]).filter(Boolean);
 const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
