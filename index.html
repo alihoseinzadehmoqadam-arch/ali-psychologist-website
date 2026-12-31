@@ -152,6 +152,68 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-off
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  .stagger>*{opacity:1!important;transform:none!important}.reveal{opacity:1!important;transform:none!important}
 }
+
+/* Refined depth system: visible layered 3D, not hover-only decoration */
+.eyebrow{letter-spacing:.01em}.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px #e7bd7020,0 0 18px #e7bd70;display:inline-block}
+.hero{position:relative;isolation:isolate;padding-top:clamp(42px,5vw,76px);padding-bottom:clamp(36px,4vw,62px)}
+.hero:before{content:"";position:absolute;z-index:-1;inset:5% -5% 0 25%;background:radial-gradient(ellipse at 70% 42%,rgba(198,151,78,.10),transparent 58%);pointer-events:none}
+.hero-copy{position:relative;z-index:2}
+.portrait-stage{min-height:clamp(500px,48vw,650px);perspective:1600px;perspective-origin:48% 42%;transform-style:preserve-3d}
+.portrait-stage:before{width:min(78%,460px);height:76%;border-radius:38px;background:linear-gradient(145deg,rgba(49,62,88,.78),rgba(12,19,35,.28));border-width:1px;box-shadow:0 38px 90px #0007,inset 0 1px #fff2;transform:translate3d(-46px,20px,-130px) rotateY(-19deg) rotateZ(-8deg)}
+.portrait-stage:after{width:min(78%,460px);height:76%;border-radius:38px;background:linear-gradient(145deg,rgba(109,99,151,.22),rgba(12,19,35,.16));border-color:rgba(177,159,221,.55);box-shadow:0 25px 65px #0005;transform:translate3d(38px,-22px,-72px) rotateY(15deg) rotateZ(7deg)}
+.depth-orbit{position:absolute;z-index:0;display:block;width:min(88%,510px);height:min(88%,510px);border:1px solid rgba(231,189,112,.16);border-radius:50%;transform:translateZ(-150px) rotateX(68deg) rotateZ(-20deg);pointer-events:none}
+.orbit-one{width:min(92%,540px);height:min(92%,540px);border-style:dashed;opacity:.8}
+.orbit-two{width:min(72%,420px);height:min(72%,420px);transform:translate3d(14px,-6px,-115px) rotateX(68deg) rotateZ(28deg);border-color:rgba(160,148,207,.24)}
+.depth-plaque{position:absolute;z-index:0;right:4%;bottom:8%;width:72%;height:62%;border:1px solid rgba(231,189,112,.2);border-radius:28px;background:linear-gradient(145deg,#d4ad6712,#111a2b00 65%);transform:translate3d(0,0,-180px) rotateY(-15deg) rotateZ(-4deg);box-shadow:0 40px 90px #0004}
+.portrait-frame{width:min(88%,510px);height:clamp(400px,40vw,520px);border-radius:32px;transform:perspective(1600px) rotateY(-10deg) rotateX(5deg) translate3d(0,0,58px);box-shadow:0 44px 100px rgba(0,0,0,.62),-26px 22px 52px rgba(231,189,112,.20),inset 0 1px #fff5}
+.portrait-frame:before{inset:12px;border-radius:23px;border-color:#f0d18a8c;box-shadow:inset 0 0 25px #e7bd7012}
+.portrait-frame img{object-position:center 28%;transform:translateZ(1px)}
+.portrait-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(4,8,17,.15) 60%,rgba(4,8,17,.88) 100%);pointer-events:none}
+.portrait-caption{left:28px;right:28px;bottom:25px;display:flex;flex-direction:column;gap:3px;font-size:clamp(17px,1.8vw,23px);letter-spacing:.07em}
+.portrait-caption small{font-family:Vazirmatn,Tahoma,sans-serif;font-style:normal;font-size:9px;letter-spacing:.17em;color:#d4c6a9}
+.portrait-index{position:absolute;z-index:4;left:2%;bottom:12%;display:flex;align-items:center;gap:9px;direction:ltr;color:#c9c1b2;font:9px Georgia,serif;letter-spacing:.13em;transform:translateZ(90px)}
+.portrait-index span:first-child{color:var(--gold);font-size:17px}
+.portrait-index i{width:38px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.float-note{top:7%;right:-1%;transform:translateZ(110px);padding:14px 19px;border-radius:14px;background:linear-gradient(145deg,rgba(25,36,56,.96),rgba(10,17,30,.9));border-color:#e2c47b85;box-shadow:0 18px 42px #0008,inset 0 1px #fff2}
+.portrait-glow{width:76%;height:48px;bottom:1%;filter:blur(32px);opacity:.38}
+.quick-card,.topic,.glass,.feature-card,.contact{backdrop-filter:blur(12px)}
+.quick-card{position:relative;overflow:hidden}
+.quick-card:after,.topic:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.045),transparent 75%);opacity:0;transition:opacity .35s;pointer-events:none}
+.quick-card:hover:after,.topic:hover:after{opacity:1}
+.topic{position:relative;overflow:hidden}
+.feature-card{transform:translateZ(0);transition:transform .35s var(--spring),border-color .3s,box-shadow .3s}
+.feature-card:hover{transform:translateY(-5px);box-shadow:0 24px 55px #0006}
+.contact{position:relative;overflow:hidden;min-height:190px}
+.contact-kicker{display:block;color:var(--gold);font-size:10px;letter-spacing:.22em;direction:ltr;margin-bottom:7px}
+.contact-seal{width:74px;height:74px;flex:0 0 74px;display:grid;place-items:center;border:1px solid #e7bd7070;border-radius:22px;color:var(--gold);font-size:38px;background:linear-gradient(145deg,#e7bd7022,#111a2b);box-shadow:0 15px 40px #0005,inset 0 1px #fff2;transform:rotate(-8deg)}
+a:focus-visible,summary:focus-visible,[data-tilt]:focus-visible{outline:2px solid var(--gold2);outline-offset:5px}
+@media(max-width:1050px){.portrait-stage{min-height:490px}.portrait-frame{width:min(92%,460px);height:430px}.portrait-index{left:0}}
+@media(max-width:760px){
+ .hero:before{inset:0 -20% 30% 0}
+ .portrait-stage{min-height:440px;perspective:1200px}
+ .portrait-stage:before{transform:translate3d(-26px,14px,-100px) rotateY(-16deg) rotateZ(-7deg)}
+ .portrait-stage:after{transform:translate3d(22px,-12px,-56px) rotateY(13deg) rotateZ(6deg)}
+ .portrait-frame{width:min(86%,430px);height:390px;transform:perspective(1200px) rotateY(-7deg) rotateX(4deg) translate3d(0,0,42px)}
+ .float-note{right:0;top:5%;font-size:10px}
+ .portrait-index{left:2%;bottom:8%}
+ .depth-plaque{right:5%;bottom:4%}
+}
+@media(max-width:520px){
+ .portrait-stage{min-height:370px;perspective:1000px}
+ .portrait-frame{width:84%;height:330px;border-radius:25px;transform:perspective(1000px) rotateY(-5deg) rotateX(3deg) translate3d(0,0,32px)}
+ .portrait-frame:before{inset:8px;border-radius:18px}
+ .portrait-stage:before,.portrait-stage:after{width:82%;height:72%;border-radius:27px}
+ .portrait-stage:before{transform:translate3d(-16px,9px,-72px) rotateY(-13deg) rotateZ(-6deg)}
+ .portrait-stage:after{transform:translate3d(14px,-8px,-40px) rotateY(11deg) rotateZ(5deg)}
+ .depth-orbit{width:88%;height:88%}
+ .float-note{top:1%;right:0;padding:9px 12px}
+ .portrait-index{bottom:4%;left:0;font-size:8px}
+ .portrait-caption{left:18px;right:18px;bottom:17px}
+ .portrait-caption small{font-size:7px}
+ .contact-seal{width:58px;height:58px;flex-basis:58px;font-size:30px}
+}
+@media(hover:none){.portrait-frame{transition:transform .35s var(--ease)}}
+
 </style>
 </head>
 <body>
@@ -169,9 +231,9 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-off
 <main id="main">
 <section class="hero wrap" aria-labelledby="hero-title">
  <div class="hero-copy reveal">
-  <div class="eyebrow">روان‌شناسی · رشد فردی · گفت‌وگوی آگاهانه</div>
+  <div class="eyebrow"><span class="eyebrow-dot"></span>روان‌شناسی · رشد فردی · گفت‌وگوی آگاهانه</div>
   <h1 id="hero-title">سلام، من<br><span>علی حسین‌زاده مقدم</span> هستم.</h1>
-  <p class="role">روان‌شناس | همراه مسیر شناخت و تغییر</p>
+  <p class="role">روان‌شناس <span aria-hidden="true">/</span> همراه مسیر شناخت و تغییر</p>
   <p class="intro">با نگاهی علمی و انسانی، اینجا فرصتی برای مکث، شناخت بهتر خود و پرداختن آگاهانه به تجربه‌های زندگی فراهم می‌شود؛ در فضایی محترمانه و به‌دور از قضاوت.</p>
   <div class="quick-grid stagger" aria-label="محورهای اصلی">
    <article class="quick-card"><b>◎</b><strong>مشاوره روان‌شناختی</strong><small>شناخت و سلامت روان</small></article>
@@ -181,12 +243,17 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-off
   </div>
   <div class="hero-actions"><a class="primary" href="#contact">درخواست ارتباط ←</a><a class="secondary" href="#about">بیشتر بدانید ↓</a></div>
  </div>
- <div class="portrait-stage spring">
+ <div class="portrait-stage spring" aria-label="پرتره سه‌بعدی علی حسین‌زاده مقدم">
+  <span class="depth-orbit orbit-one" aria-hidden="true"></span>
+  <span class="depth-orbit orbit-two" aria-hidden="true"></span>
+  <span class="depth-plaque" aria-hidden="true"></span>
   <div class="float-note"><b>شناخت · آگاهی · تغییر</b>مسیر رشد از فهم آغاز می‌شود</div>
-  <div class="portrait-frame morph tilt" id="portrait" data-tilt>
+  <div class="portrait-frame morph tilt" id="portrait" data-tilt tabindex="0">
    <img src="assets/ali-portrait.webp" alt="پرتره علی حسین‌زاده مقدم" width="1200" height="1200" decoding="async" fetchpriority="high">
-   <div class="portrait-caption">Ali Hosseinzadeh Moghadam</div>
+   <div class="portrait-shade" aria-hidden="true"></div>
+   <div class="portrait-caption"><span>ALI HOSSEINZADEH</span><small>PSYCHOLOGY · PERSONAL GROWTH</small></div>
   </div>
+  <div class="portrait-index" aria-hidden="true"><span>01</span><i></i><span>PERSONAL PROFILE</span></div>
   <span class="portrait-glow" aria-hidden="true"></span>
  </div>
 </section>
@@ -228,7 +295,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-off
 </section>
 <section class="section" id="contact">
  <div class="wrap">
-  <div class="contact reveal"><div><h2>برای شروع یک گفت‌وگو</h2><p>اطلاعات تماس و شیوه هماهنگی پس از تأیید شما در این بخش قرار می‌گیرد.</p></div><a class="primary" href="#contact" aria-label="اطلاعات تماس پس از تأیید اضافه می‌شود">اطلاعات تماس به‌زودی</a></div>
+  <div class="contact reveal"><div><span class="contact-kicker">GET IN TOUCH</span><h2>برای شروع یک گفت‌وگو</h2><p>راه‌های ارتباطی رسمی در این بخش قرار می‌گیرند. برای جلوگیری از نمایش اطلاعات نادرست، هیچ شماره یا نشانی تأییدنشده‌ای درج نشده است.</p></div><span class="contact-seal" aria-hidden="true">ع</span></div>
  </div>
 </section>
 </main>
@@ -246,16 +313,21 @@ const card=document.querySelector('[data-tilt]');
 if(card&&!reduceMotion){
  let frame=0;
  const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
- card.addEventListener('pointermove',event=>{
-  if(!finePointer && event.pointerType!=='touch')return;
-  if(frame)cancelAnimationFrame(frame);
-  frame=requestAnimationFrame(()=>{
-   const rect=card.getBoundingClientRect(),px=(event.clientX-rect.left)/rect.width-.5,py=(event.clientY-rect.top)/rect.height-.5;
-   card.style.transform='perspective(1100px) rotateY('+(-9+px*18)+'deg) rotateX('+(4-py*14)+'deg) translateY(-3px) translateZ(34px)';
-  });
- });
- card.addEventListener('pointerleave',()=>{if(frame)cancelAnimationFrame(frame);card.style.transform='';});
- card.addEventListener('blur',()=>{card.style.transform='';},true);
+ const resetTilt=()=>{if(frame)cancelAnimationFrame(frame);card.style.transform='';};
+ if(finePointer){
+  card.addEventListener('pointermove',event=>{
+   if(frame)cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(()=>{
+    const rect=card.getBoundingClientRect();
+    const px=(event.clientX-rect.left)/rect.width-.5;
+    const py=(event.clientY-rect.top)/rect.height-.5;
+    card.style.transform='perspective(1600px) rotateY('+(-10+px*15)+'deg) rotateX('+(5-py*12)+'deg) translate3d(0,-3px,64px)';
+   });
+  },{passive:true});
+  card.addEventListener('pointerleave',resetTilt,{passive:true});
+  card.addEventListener('pointercancel',resetTilt,{passive:true});
+ }
+ card.addEventListener('blur',resetTilt,true);
 }
 </script>
 </body>
