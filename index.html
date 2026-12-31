@@ -104,10 +104,10 @@ details p{font-size:13px;color:var(--muted);margin:0 0 17px}
 footer{padding:25px 0 30px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:12px;color:#9298a7;font-size:11px}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s var(--ease)}
 .reveal.visible{opacity:1;transform:none}
-.stagger>*{opacity:0;transform:translateY(18px)}
+.stagger>*{opacity:0}
 .stagger.is-visible>*{animation:stagger-in .68s var(--spring) both}
 .stagger.is-visible>*:nth-child(1){animation-delay:0ms}.stagger.is-visible>*:nth-child(2){animation-delay:90ms}.stagger.is-visible>*:nth-child(3){animation-delay:180ms}.stagger.is-visible>*:nth-child(4){animation-delay:270ms}.stagger.is-visible>*:nth-child(5){animation-delay:360ms}.stagger.is-visible>*:nth-child(6){animation-delay:450ms}
-@keyframes stagger-in{to{opacity:1;transform:translateY(0)}}
+@keyframes stagger-in{to{opacity:1}}
 .spring{animation:spring-enter .9s var(--spring) both}
 @keyframes spring-enter{0%{opacity:0;transform:translateY(26px) scale(.96)}72%{opacity:1;transform:translateY(-4px) scale(1.012)}100%{opacity:1;transform:none}}
 .morph{border-radius:34px;transition:border-radius .55s var(--ease),filter .4s,transform .25s ease-out}
@@ -374,6 +374,15 @@ a:focus-visible,summary:focus-visible,[data-tilt]:focus-visible{outline:2px soli
  .portrait-index{display:none}
  .portrait-caption{bottom:24px;left:24px;right:20px}
  .portrait-caption small{font-size:8px;letter-spacing:.12em}
+}
+
+
+/* Preserve 3D transforms after reveal/stagger animations finish */
+.topic.reveal.visible{transform:perspective(850px) rotateX(4deg) translateZ(12px)}
+.feature-card.reveal.visible{transform:perspective(1100px) rotateX(2.5deg) translateZ(12px)}
+@media(max-width:760px){
+ .topic.reveal.visible{transform:perspective(760px) rotateX(3deg) translateZ(8px)}
+ .feature-card.reveal.visible{transform:perspective(900px) rotateX(2deg) translateZ(8px)}
 }
 
 </style>
