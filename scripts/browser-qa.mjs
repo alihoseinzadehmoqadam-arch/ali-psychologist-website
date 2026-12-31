@@ -13,7 +13,7 @@ try {
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     const response=await page.goto(base,{waitUntil:'networkidle'});
-    await page.evaluate(async()=>{ const step=Math.max(300,Math.floor(innerHeight*.7)); for(let y=0;y<document.documentElement.scrollHeight;y+=step){scrollTo(0,y);await new Promise(r=>setTimeout(r,180));} scrollTo(0,0); await new Promise(r=>setTimeout(r,1900)); });
+    await page.evaluate(async()=>{ const step=Math.max(300,Math.floor(innerHeight*.7)); for(let y=0;y<document.documentElement.scrollHeight;y+=step){scrollTo(0,y);await new Promise(r=>setTimeout(r,180));} for(const el of document.querySelectorAll('.reveal,.stagger')){el.scrollIntoView({block:'center'});await new Promise(r=>setTimeout(r,140));} scrollTo(0,0); await new Promise(r=>setTimeout(r,2200)); });
     await page.screenshot({path:`artifacts/${viewport.name}.png`,fullPage:true});
     const metrics=await page.evaluate(()=>{
       const selectors=['.quick-card','.feature-card','.topic','.portrait-frame','.hero-actions a'];
