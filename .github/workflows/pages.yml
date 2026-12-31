@@ -29,8 +29,9 @@ jobs:
         run: node scripts/qa.mjs
       - name: Install free Playwright browser checks
         run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          mkdir -p /tmp/pw
+          npm install --prefix /tmp/pw playwright
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
       - name: Run local website in browser and capture screenshots
         run: |
           mkdir -p artifacts
