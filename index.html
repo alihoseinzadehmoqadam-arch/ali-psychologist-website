@@ -39,8 +39,8 @@
  --motion-fast:220ms;--motion-base:380ms;--motion-slow:680ms;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{margin:0;color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;font-size:var(--type-body);line-height:1.9;overflow-x:hidden;background:radial-gradient(ellipse at 12% 23%,rgba(180,126,62,.13),transparent 25%),radial-gradient(ellipse at 88% 12%,rgba(83,92,155,.2),transparent 30%),radial-gradient(ellipse at 50% 70%,rgba(34,53,88,.23),transparent 45%),var(--bg)}
+html{scroll-behavior:smooth;scroll-padding-top:110px;max-width:100%;overflow-x:clip}
+body{margin:0;color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;font-size:var(--type-body);line-height:1.9;overflow-x:clip;max-width:100%;background:radial-gradient(ellipse at 12% 23%,rgba(180,126,62,.13),transparent 25%),radial-gradient(ellipse at 88% 12%,rgba(83,92,155,.2),transparent 30%),radial-gradient(ellipse at 50% 70%,rgba(34,53,88,.23),transparent 45%),var(--bg)}
 a{color:inherit;text-decoration:none}
 button,a{-webkit-tap-highlight-color:transparent}
 .wrap{width:min(1480px,calc(100% - clamp(30px,5vw,84px)));margin-inline:auto}
@@ -50,7 +50,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .brand{display:flex;align-items:center;gap:12px;min-width:220px}
 .brand-mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid #dcb66c80;border-radius:15px;color:var(--gold);font-size:29px;background:linear-gradient(145deg,#e6bc7022,#fff0);box-shadow:inset 0 1px #fff3,0 6px 20px #0004}
 .brand-copy{display:grid;line-height:1.5}.brand-copy strong{font-size:14px}.brand-copy small{font-size:10px;color:var(--muted)}
-nav{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,38px);font-size:13px;color:#d4d3d5}
+nav{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,38px);font-size:13px;color:#d4d3d5;min-width:0;max-width:100%}
 nav a{display:flex;align-items:center;gap:7px;white-space:nowrap;transition:color .25s var(--ease)}
 nav a:hover{color:var(--gold)}
 .nav-cta,.primary,.secondary{min-height:46px;padding:9px 20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:750;white-space:nowrap;transition:transform .32s var(--spring),box-shadow .32s,background .32s}
@@ -153,14 +153,14 @@ a:focus-visible,summary:focus-visible,[data-tilt]:focus-visible{outline:2px soli
  .hero-actions a:hover{transform:perspective(650px) rotateX(0deg) translate3d(0,-7px,28px)}
 }
 @media(max-width:1050px){
- .site-header{gap:14px}.brand{min-width:190px}nav{gap:14px;font-size:12px}
+ .site-header{gap:14px;flex-wrap:wrap}.brand{min-width:190px}nav{gap:14px;font-size:12px;order:3;flex:1 1 100%;width:100%;min-width:0;justify-content:center}.nav-cta{margin-inline-start:auto}
  .hero{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:30px;min-height:560px}
  .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .topic-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
  .portrait-stage{min-height:490px}.portrait-frame{width:min(92%,460px);height:430px}.portrait-index{left:0}
 }
 @media(max-width:820px) and (min-width:761px){
- .site-header{flex-wrap:wrap}.brand{min-width:0}nav{order:3;flex:1 0 100%;justify-content:center}
+ .site-header{flex-wrap:wrap}.brand{min-width:0}nav{order:3;flex:1 1 100%;width:100%;min-width:0;justify-content:center}
  .hero{grid-template-columns:minmax(0,1fr) minmax(270px,.9fr);gap:22px;padding-top:38px}
  .portrait-stage{min-height:440px}.portrait-frame{height:390px}
  .portrait-index{display:none}
@@ -169,7 +169,7 @@ a:focus-visible,summary:focus-visible,[data-tilt]:focus-visible{outline:2px soli
  .wrap{width:calc(100% - 32px)}
  .site-header{height:auto;min-height:76px;flex-wrap:wrap;padding:12px 16px;gap:10px}
  .brand{min-width:0}.brand-mark{width:40px;height:40px}.brand-copy strong{font-size:12px}
- nav{order:3;flex:1 0 100%;justify-content:flex-start;overflow-x:auto;padding:5px 0 8px;scrollbar-width:thin}
+ nav{order:3;flex:1 1 100%;width:100%;min-width:0;max-width:100%;justify-content:flex-start;overflow-x:auto;padding:5px 0 8px;scrollbar-width:thin}
  .nav-cta{font-size:11px;padding:8px 13px}
  .hero{grid-template-columns:minmax(0,1fr);padding-top:30px;padding-bottom:30px;gap:24px;min-height:0}
  .hero-copy{order:1;padding:0}.portrait-stage{order:2;min-height:440px;perspective:1000px;padding-inline:0}
