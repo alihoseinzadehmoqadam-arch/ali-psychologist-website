@@ -27,6 +27,26 @@ jobs:
           node-version: 22
       - name: Run free design-system QA
         run: node scripts/qa.mjs
+      - name: Install free Playwright browser checks
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run local website in browser and capture screenshots
+        run: |
+          mkdir -p artifacts
+          python3 -m http.server 4173 --directory . > /tmp/website-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:4173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          BASE_URL=http://127.0.0.1:4173/ node scripts/browser-qa.mjs
+      - name: Upload browser screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-browser-qa
+          path: artifacts/
+          if-no-files-found: warn
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
