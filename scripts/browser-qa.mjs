@@ -1,4 +1,6 @@
-import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+const require = createRequire('/tmp/pw/package.json');
+const { chromium } = require('playwright');
 import fs from 'node:fs/promises';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:4173/';
