@@ -13,18 +13,19 @@ try {
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     const response=await page.goto(base,{waitUntil:'networkidle'});
+    await page.evaluate(async()=>{ const step=Math.max(300,Math.floor(innerHeight*.7)); for(let y=0;y<document.documentElement.scrollHeight;y+=step){scrollTo(0,y);await new Promise(r=>setTimeout(r,180));} scrollTo(0,0); await new Promise(r=>setTimeout(r,1100)); });
     await page.screenshot({path:`artifacts/${viewport.name}.png`,fullPage:true});
     const metrics=await page.evaluate(()=>{
       const selectors=['.quick-card','.feature-card','.topic','.portrait-frame','.hero-actions a'];
       const elements=selectors.flatMap(s=>[...document.querySelectorAll(s)].map(el=>({selector:s,rect:(()=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,top:r.top,bottom:r.bottom}})(),transform:getComputedStyle(el).transform,shadow:getComputedStyle(el).boxShadow})));
-      return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,bodyScrollWidth:document.body.scrollWidth,elements,portraitImage:[...document.images].map(i=>({src:i.currentSrc,loaded:i.complete&&i.naturalWidth>0}))};
+      const portrait=document.querySelector('.portrait-frame img'); const ps=portrait?getComputedStyle(portrait):null; const reveals=[...document.querySelectorAll('.reveal')]; const stagger=[...document.querySelectorAll('.stagger')]; return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,bodyScrollWidth:document.body.scrollWidth,elements,portraitImage:[...document.images].map(i=>({src:i.currentSrc,loaded:i.complete&&i.naturalWidth>0,opacity:getComputedStyle(i).opacity,visibility:getComputedStyle(i).visibility,rect:(()=>{const r=i.getBoundingClientRect();return {width:r.width,height:r.height}})()})),revealHidden:reveals.filter(e=>getComputedStyle(e).opacity==='0').length,staggerHidden:stagger.reduce((n,e)=>n+[...e.children].filter(x=>getComputedStyle(x).opacity==='0').length,0)};
     });
     const overflow=metrics.scrollWidth>viewport.width+1 || metrics.bodyScrollWidth>viewport.width+1;
-    const brokenImages=metrics.portraitImage.filter(i=>!i.loaded);
-    results.push({viewport:viewport.name,status:response?.status(),horizontalOverflow:overflow,brokenImages,jsErrors:errors,metrics});
+    const brokenImages=metrics.portraitImage.filter(i=>!i.loaded || i.opacity==='0' || i.visibility==='hidden' || i.rect.width===0 || i.rect.height===0);
+    results.push({viewport:viewport.name,status:response?.status(),horizontalOverflow:overflow,brokenImages,hiddenRevealElements:metrics.revealHidden,hiddenStaggerChildren:metrics.staggerHidden,jsErrors:errors,metrics});
     await page.close();
   }
 } finally { await browser.close(); }
 await fs.writeFile('artifacts/browser-report.json',JSON.stringify(results,null,2));
-for(const r of results) console.log(`[${r.status===200&&!r.horizontalOverflow&&!r.brokenImages.length&&!r.jsErrors.length?'PASS':'FAIL'}] ${r.viewport}: overflow=${r.horizontalOverflow}, brokenImages=${r.brokenImages.length}, jsErrors=${r.jsErrors.length}`);
+for(const r of results) console.log(`[${r.status===200&&!r.horizontalOverflow&&!r.brokenImages.length&&!r.jsErrors.length&&!r.hiddenRevealElements&&!r.hiddenStaggerChildren?'PASS':'FAIL'}] ${r.viewport}: overflow=${r.horizontalOverflow}, brokenImages=${r.brokenImages.length}, hiddenReveal=${r.hiddenRevealElements}, hiddenStagger=${r.hiddenStaggerChildren}, jsErrors=${r.jsErrors.length}`);
 if(results.some(r=>r.status!==200||r.horizontalOverflow||r.brokenImages.length||r.jsErrors.length)) process.exitCode=1;
