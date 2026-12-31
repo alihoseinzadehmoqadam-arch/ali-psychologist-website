@@ -214,6 +214,56 @@ a:focus-visible,summary:focus-visible,[data-tilt]:focus-visible{outline:2px soli
 }
 @media(hover:none){.portrait-frame{transition:transform .35s var(--ease)}}
 
+
+/* Final responsive and motion correction — overrides earlier portrait rules */
+.portrait-stage{width:100%;max-width:100%;min-width:0;overflow:visible}
+.portrait-frame{max-width:calc(100% - 28px)}
+.float-note{right:3%;max-width:min(78%,320px);box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;z-index:5}
+.portrait-index{left:3%;max-width:72%;white-space:nowrap;z-index:5}
+.depth-orbit{animation:orbit-drift 18s ease-in-out infinite alternate}
+.orbit-two{animation-duration:23s;animation-direction:alternate-reverse}
+.depth-plaque{animation:plaque-drift 9s ease-in-out infinite alternate}
+.float-note{animation:note-float 5.5s ease-in-out infinite}
+@keyframes orbit-drift{from{transform:translate3d(-4px,2px,-150px) rotateX(68deg) rotateZ(-20deg)}to{transform:translate3d(5px,-7px,-130px) rotateX(68deg) rotateZ(-12deg)}}
+@keyframes plaque-drift{from{translate:0 0}to{translate:0 -8px}}
+@keyframes note-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(max-width:760px){
+ .hero{grid-template-columns:minmax(0,1fr);gap:20px}
+ .hero-copy,.portrait-stage{width:100%;min-width:0}
+ .portrait-stage{min-height:clamp(390px,68vw,470px);perspective:1100px;padding-inline:0}
+ .portrait-frame{width:min(80%,520px);height:clamp(340px,55vw,410px);transform:perspective(1100px) rotateY(-2deg) rotateX(1.5deg) translate3d(0,0,24px)}
+ .portrait-stage:before{width:78%;height:76%;transform:translate3d(-12px,10px,-70px) rotateY(-8deg) rotateZ(-3deg)}
+ .portrait-stage:after{width:78%;height:76%;transform:translate3d(12px,-8px,-38px) rotateY(8deg) rotateZ(3deg)}
+ .depth-orbit{width:82%;height:82%}
+ .depth-plaque{right:8%;width:70%;height:58%;transform:translate3d(0,0,-130px) rotateY(-8deg) rotateZ(-2deg)}
+ .float-note{top:2%;right:3%;max-width:min(76%,300px);padding:10px 13px;font-size:10px}
+ .portrait-index{left:3%;bottom:2%;max-width:70%;font-size:8px}
+}
+@media(max-width:520px){
+ .hero{padding-top:24px;padding-bottom:22px}
+ .portrait-stage{min-height:clamp(350px,96vw,405px);perspective:900px}
+ .portrait-frame{width:min(82%,390px);height:clamp(290px,78vw,350px);border-radius:25px;transform:perspective(900px) rotateY(-1deg) rotateX(1deg) translate3d(0,0,18px)}
+ .portrait-frame:before{inset:8px;border-radius:18px}
+ .portrait-stage:before,.portrait-stage:after{width:80%;height:74%;border-radius:25px}
+ .portrait-stage:before{transform:translate3d(-9px,7px,-55px) rotateY(-6deg) rotateZ(-2deg)}
+ .portrait-stage:after{transform:translate3d(9px,-6px,-30px) rotateY(6deg) rotateZ(2deg)}
+ .float-note{top:0;right:2%;max-width:74%;padding:8px 10px;font-size:9px}
+ .float-note b{font-size:11px}
+ .portrait-index{left:2%;bottom:1%;max-width:72%;font-size:7px;gap:6px}
+ .portrait-index i{width:22px}
+ .portrait-caption{left:15px;right:15px;bottom:15px;font-size:16px}
+ .portrait-caption small{font-size:7px}
+}
+@media(max-width:380px){
+ .portrait-stage{min-height:340px}
+ .portrait-frame{width:84%;height:285px}
+ .float-note{max-width:72%;font-size:8px}
+ .portrait-index{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .depth-orbit,.depth-plaque,.float-note{animation:none!important}
+}
+
 </style>
 </head>
 <body>
