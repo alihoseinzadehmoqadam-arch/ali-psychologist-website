@@ -125,7 +125,9 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-off
  nav{order:3;flex:1 0 100%;justify-content:flex-start;overflow-x:auto;padding:5px 0 8px;scrollbar-width:thin}
  .nav-cta{font-size:11px;padding:8px 13px}
  .hero{grid-template-columns:1fr;padding-top:36px;gap:22px}
- .hero-copy{order:1}.portrait-stage{order:2;min-height:390px}
+ .hero-copy{order:1}.portrait-stage{order:2;min-height:410px;perspective:1000px}
+ .portrait-stage:before{transform:translate3d(-18px,8px,-70px) rotateY(-12deg) rotateZ(-5deg)}
+ .portrait-stage:after{transform:translate3d(18px,-8px,-38px) rotateY(10deg) rotateZ(4deg)}
  .portrait-frame{width:min(100%,470px);height:390px}
  .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .feature-grid{grid-template-columns:1fr}
@@ -136,9 +138,6 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-off
  .intro{font-size:14px}
  .quick-card{min-height:96px}
  .topic-strip,.glass-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .portrait-stage{min-height:350px}
- .portrait-frame{height:340px;border-radius:26px}
- .portrait-frame:before{inset:8px;border-radius:20px}
  .portrait-stage{min-height:350px}
  .portrait-frame{height:340px;border-radius:26px}
  .portrait-frame:before{inset:8px;border-radius:20px}
